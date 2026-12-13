@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/lib/data";
+import { ProjectBadges } from "@/components/ui/ProjectBadges";
 
 /* ── Animated "Look Into Project" button ──────────────────────────────────── */
 function ProjectButton({ href, slug }: { href: string; slug: string }) {
@@ -178,6 +179,8 @@ function ProjectCard({
           flex: 1,
         }}
       >
+        <ProjectBadges badges={project.badges} compact marginBottom="0.65rem" />
+
         {/* Title */}
         <h2
           style={{

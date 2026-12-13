@@ -1,6 +1,7 @@
 "use client";
 
 import { projects } from "@/lib/data";
+import { ProjectBadges } from "@/components/ui/ProjectBadges";
 import { FaGithub } from "react-icons/fa";
 import Link from "next/link";
 
@@ -137,6 +138,8 @@ export const Projects = () => {
                 className="flex flex-col flex-1"
                 style={{ padding: "1.8rem" }}
               >
+                <ProjectBadges badges={project.badges} compact marginBottom="0.75rem" />
+
                 <h3
                   style={{
                     fontFamily: "var(--font-mono)",

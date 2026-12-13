@@ -29,7 +29,71 @@ export const skills = {
   "Machine Learning": ["Regression", "Classification", "Clustering", "NLP", "Deep Learning", "Time Series Forecasting"],
 };
 
-export const projects = [
+export interface Project {
+  slug: string;
+  title: string;
+  badges?: string[];
+  technologies: string[];
+  description: string;
+  impact: string;
+  longDescription: string;
+  details: { heading: string; body: string }[];
+  images: string[];
+  github: string;
+  demo: string;
+}
+
+export const projects: Project[] = [
+  {
+    slug: "midmeet",
+    title: "MidMeet: Fair Middle-Ground Group Meetup Finder",
+    badges: ["FREE TO USE", "OPEN SOURCE · MIT"],
+    technologies: [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Server-Sent Events (SSE)",
+      "Leaflet",
+      "OpenStreetMap",
+      "Overpass API",
+      "Nominatim & Photon",
+      "Pydantic",
+      "HTTPX",
+      "Uvicorn",
+      "Vanilla JS / HTML5 / CSS3",
+      "Optional Google Places & Maps"
+    ],
+    description: "A 100% free-to-use, open-source (MIT) web app that helps groups of 2 to 30+ people find the mathematically fairest meeting spot tailored to their vibe, budget, and travel time — with zero paid API keys required.",
+    impact: "Eliminates group-chat guesswork and unfair commutes with three fairness modes (Balanced, Shortest Total, Protect Farthest), live SSE multi-device room sync & voting, and a zero-cost OpenStreetMap stack.",
+    longDescription: "MidMeet (Let's Meet Somewhere) is a free, open-source community web app that solves the classic group-planning headache: picking a spot where nobody gets stuck with an unfair commute. Friends, dates, or teams drop or drag their starting pins on a live shared map, choose an agenda and filters, and immediately get ranked venues scored on travel equity and centrality.",
+    details: [
+      {
+        heading: "PROBLEM IT SOLVES",
+        body: "Coordinating a meetup across 2 to 30+ people usually means endless back-and-forth or one person traveling far longer than everyone else. MidMeet computes the fair geographic middle ground from all starting locations, ranks nearby venues that match everyone's mood and budget, and lets the group vote together in real time — completely free to use and open source under the MIT License."
+      },
+      {
+        heading: "FAIRNESS MATH & SCORING ENGINE",
+        body: "Built in Python (app/geo.py) using Haversine great-circle distances, 3D spherical centroids, Weiszfeld geometric median (Shortest Total), iterative minimax optimization (Protect Farthest), and a Balanced hybrid mode. Scores candidate venues on a 0-100 fairness scale combining travel equity (spread and standard deviation) and centrality, alongside per-person distance and urban ETA estimates."
+      },
+      {
+        heading: "ZERO-COST OPEN-SOURCE STACK & LIVE SYNC",
+        body: "Powered by FastAPI, Uvicorn, Pydantic, HTTPX, and SQLite (WAL mode with 1-day auto-expiring rooms) plus an in-memory RoomBroadcaster for instant Server-Sent Events (SSE) sync across devices. Discovers places and geocodes addresses via OpenStreetMap (Overpass QL, Nominatim, and Photon) with bounded TTL caching and per-IP rate limiting — no paid API keys needed, with optional BYO Google Maps & Places support."
+      },
+      {
+        heading: "INTERACTIVE MAP, VIBES & GROUP VOTING",
+        body: "Vanilla HTML5/CSS3/JS frontend with Leaflet interactive maps, light and dark themes, a 3D ribbon splash loader, drag-to-adjust pins, and a mobile Plan/Map/Spots bar. Includes 6 agenda presets (Hangout & Talk, Good Food, Date Night, Play & Fun, Work & Pro Meet, Explore New), budget and open-now filters, custom keyword search, and a live Top Votes leaderboard."
+      }
+    ],
+    images: [
+      "/projects/midmeet/results-light.jpg",
+      "/projects/midmeet/results-dark.jpg",
+      "/projects/midmeet/workspace.jpg",
+      "/projects/midmeet/group-setup.jpg",
+      "/projects/midmeet/intro.jpg"
+    ],
+    github: "https://github.com/Harsh-Mistry-12/MidMeet.git",
+    demo: "#",
+  },
   {
     slug: "fintrack",
     title: "FinTrack: Monthly Budget Tracker & Financial Analytics",
