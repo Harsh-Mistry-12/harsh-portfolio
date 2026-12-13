@@ -1,6 +1,7 @@
 "use client";
 
 import { projects } from "@/lib/data";
+import { ProjectBadges } from "@/components/ui/ProjectBadges";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -92,11 +93,13 @@ export default function ProjectPage({ params }: Props) {
               letterSpacing: "-0.01em",
               lineHeight: 1.2,
               color: "#0a0a0a",
-              marginBottom: "1.5rem",
+              marginBottom: "1rem",
             }}
           >
             {project.title}
           </h1>
+
+          <ProjectBadges badges={project.badges} marginBottom="1rem" />
 
           {/* Tech tags */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "1.5rem" }}>
