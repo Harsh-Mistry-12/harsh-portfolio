@@ -92,7 +92,7 @@ export const projects: Project[] = [
       "/projects/midmeet/intro.jpg"
     ],
     github: "https://github.com/Harsh-Mistry-12/MidMeet.git",
-    demo: "#",
+    demo: "https://midmeet-production.up.railway.app/",
   },
   {
     slug: "fintrack",
